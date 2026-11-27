@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -84,7 +85,7 @@ function ProductDetails() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fafbff] px-4 py-10 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-white px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="h-5 w-28 rounded bg-gray-200" />
 
@@ -107,16 +108,16 @@ function ProductDetails() {
 
   if (error || !product) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#fafbff] px-4">
+      <main className="flex min-h-screen items-center justify-center bg-white px-4">
         <div className="max-w-md text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F6F3ED]">
             <ShoppingCart
               size={28}
-              className="text-indigo-600"
+              className="text-[#C66A43]"
             />
           </div>
 
-          <h1 className="mt-5 text-2xl font-bold text-[#14245c]">
+          <h1 className="mt-5 text-2xl font-bold text-[#25241F]">
             Product not found
           </h1>
 
@@ -126,7 +127,7 @@ function ProductDetails() {
 
           <Link
             to="/shop"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#C66A43] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A95232]"
           >
             <ArrowLeft size={17} />
             Back to Shop
@@ -139,13 +140,13 @@ function ProductDetails() {
   const isInStock = product.stock > 0;
 
   return (
-    <main className="min-h-screen bg-[#fafbff] px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-white px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Back Navigation */}
         <Link
           to="/shop"
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-indigo-600"
+          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-[#C66A43]"
         >
           <ArrowLeft size={17} />
           Back to Shop
@@ -160,11 +161,7 @@ function ProductDetails() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45 }}
           >
-            <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-3xl border border-gray-100 bg-white p-8 shadow-sm sm:min-h-[450px] lg:min-h-[500px]">
-
-              {/* Decorative background */}
-              <div className="absolute left-10 top-10 h-32 w-32 rounded-full bg-indigo-50 blur-2xl" />
-              <div className="absolute bottom-10 right-10 h-40 w-40 rounded-full bg-purple-50 blur-3xl" />
+            <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-3xl border border-[#E9E3D8] bg-white p-8 shadow-sm sm:min-h-[450px] lg:min-h-[500px]">
 
               <img
                 src={product.image}
@@ -173,7 +170,7 @@ function ProductDetails() {
               />
 
               {/* Category Badge */}
-              <div className="absolute left-5 top-5 z-20 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-600">
+              <div className="absolute left-5 top-5 z-20 rounded-full bg-[#F6F3ED] px-3 py-1.5 text-xs font-semibold text-[#C66A43]">
                 {product.category}
               </div>
             </div>
@@ -181,38 +178,38 @@ function ProductDetails() {
             {/* Small Product Information Cards */}
             <div className="mt-4 grid grid-cols-3 gap-3">
 
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-2xl border border-[#E9E3D8] bg-white p-4 text-center shadow-sm">
                 <Truck
                   size={20}
-                  className="mx-auto text-indigo-600"
+                  className="mx-auto text-[#C66A43]"
                   strokeWidth={1.8}
                 />
 
-                <p className="mt-2 text-xs font-semibold text-[#14245c]">
+                <p className="mt-2 text-xs font-semibold text-[#25241F]">
                   Fast Delivery
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-2xl border border-[#E9E3D8] bg-white p-4 text-center shadow-sm">
                 <ShieldCheck
                   size={20}
-                  className="mx-auto text-indigo-600"
+                  className="mx-auto text-[#C66A43]"
                   strokeWidth={1.8}
                 />
 
-                <p className="mt-2 text-xs font-semibold text-[#14245c]">
+                <p className="mt-2 text-xs font-semibold text-[#25241F]">
                   Secure
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm">
+              <div className="rounded-2xl border border-[#E9E3D8] bg-white p-4 text-center shadow-sm">
                 <Headphones
                   size={20}
-                  className="mx-auto text-indigo-600"
+                  className="mx-auto text-[#C66A43]"
                   strokeWidth={1.8}
                 />
 
-                <p className="mt-2 text-xs font-semibold text-[#14245c]">
+                <p className="mt-2 text-xs font-semibold text-[#25241F]">
                   Support
                 </p>
               </div>
@@ -229,18 +226,18 @@ function ProductDetails() {
           >
 
             {/* Category */}
-            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#C66A43]">
               {product.category}
             </p>
 
             {/* Name */}
-            <h1 className="mt-2 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[#14245c] sm:text-4xl">
+            <h1 className="mt-2 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[#25241F] sm:text-4xl">
               {product.name}
             </h1>
 
             {/* Price */}
             <div className="mt-5 flex items-end gap-3">
-              <span className="text-3xl font-bold text-[#14245c]">
+              <span className="text-3xl font-bold text-[#25241F]">
                 ₹{formatPrice(product.price)}
               </span>
 
@@ -250,11 +247,11 @@ function ProductDetails() {
             </div>
 
             {/* Divider */}
-            <div className="my-6 h-px bg-gray-200" />
+            <div className="my-6 h-px bg-[#E9E3D8]" />
 
             {/* Description */}
             <div>
-              <h2 className="text-sm font-bold text-[#14245c]">
+              <h2 className="text-sm font-bold text-[#25241F]">
                 About this product
               </h2>
 
@@ -264,7 +261,7 @@ function ProductDetails() {
             </div>
 
             {/* Availability */}
-            <div className="mt-6 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-[#E9E3D8] bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between gap-4">
 
                 <div>
@@ -310,25 +307,25 @@ function ProductDetails() {
             {isInStock && (
               <div className="mt-6">
 
-                <p className="mb-2 text-sm font-semibold text-[#14245c]">
+                <p className="mb-2 text-sm font-semibold text-[#25241F]">
                   Quantity
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row">
 
                   {/* Quantity Control */}
-                  <div className="flex h-12 w-fit items-center rounded-xl border border-gray-200 bg-white">
+                  <div className="flex h-12 w-fit items-center rounded-xl border border-[#E9E3D8] bg-white">
 
                     <button
                       type="button"
                       onClick={decreaseQuantity}
                       disabled={quantity === 1}
-                      className="flex h-full w-11 items-center justify-center text-gray-500 transition-colors hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-full w-11 items-center justify-center text-gray-500 transition-colors hover:text-[#C66A43] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Minus size={16} />
                     </button>
 
-                    <span className="flex w-10 justify-center text-sm font-semibold text-[#14245c]">
+                    <span className="flex w-10 justify-center text-sm font-semibold text-[#25241F]">
                       {quantity}
                     </span>
 
@@ -336,7 +333,7 @@ function ProductDetails() {
                       type="button"
                       onClick={increaseQuantity}
                       disabled={quantity >= product.stock}
-                      className="flex h-full w-11 items-center justify-center text-gray-500 transition-colors hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-full w-11 items-center justify-center text-gray-500 transition-colors hover:text-[#C66A43] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Plus size={16} />
                     </button>
@@ -362,7 +359,7 @@ function ProductDetails() {
                     className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md ${
                       isAdded
                         ? "bg-green-500 hover:bg-green-600"
-                        : "bg-indigo-600 hover:bg-indigo-700"
+                        : "bg-[#C66A43] hover:bg-[#A95232]"
                     }`}
                   >
                     {isAdded ? (
@@ -388,14 +385,14 @@ function ProductDetails() {
             {/* Product Benefits */}
             <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-              <div className="flex items-start gap-3 rounded-xl bg-indigo-50/60 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-[#F6F3ED] p-4">
                 <Check
                   size={18}
-                  className="mt-0.5 shrink-0 text-indigo-600"
+                  className="mt-0.5 shrink-0 text-[#C66A43]"
                 />
 
                 <div>
-                  <p className="text-xs font-semibold text-[#14245c]">
+                  <p className="text-xs font-semibold text-[#25241F]">
                     Quality Products
                   </p>
 
@@ -405,14 +402,14 @@ function ProductDetails() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl bg-purple-50/60 p-4">
+              <div className="flex items-start gap-3 rounded-xl bg-[#F6F3ED] p-4">
                 <Check
                   size={18}
-                  className="mt-0.5 shrink-0 text-purple-600"
+                  className="mt-0.5 shrink-0 text-[#C66A43]"
                 />
 
                 <div>
-                  <p className="text-xs font-semibold text-[#14245c]">
+                  <p className="text-xs font-semibold text-[#25241F]">
                     Secure Checkout
                   </p>
 
@@ -434,12 +431,12 @@ function ProductDetails() {
           transition={{ duration: 0.4 }}
           className="mt-14"
         >
-          <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm sm:p-8">
 
             <div className="flex items-center gap-3">
-              <div className="h-8 w-1 rounded-full bg-indigo-600" />
+              <div className="h-8 w-1 rounded-full bg-[#C66A43]" />
 
-              <h2 className="text-xl font-bold text-[#14245c]">
+              <h2 className="text-xl font-bold text-[#25241F]">
                 Product Information
               </h2>
             </div>
@@ -451,7 +448,7 @@ function ProductDetails() {
                   Product
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#14245c]">
+                <p className="mt-1 text-sm font-semibold text-[#25241F]">
                   {product.name}
                 </p>
               </div>
@@ -461,7 +458,7 @@ function ProductDetails() {
                   Category
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#14245c]">
+                <p className="mt-1 text-sm font-semibold text-[#25241F]">
                   {product.category}
                 </p>
               </div>
@@ -471,7 +468,7 @@ function ProductDetails() {
                   Price
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#14245c]">
+                <p className="mt-1 text-sm font-semibold text-[#25241F]">
                   ₹{formatPrice(product.price)}
                 </p>
               </div>
@@ -481,16 +478,16 @@ function ProductDetails() {
                   Stock
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#14245c]">
+                <p className="mt-1 text-sm font-semibold text-[#25241F]">
                   {product.stock} units
                 </p>
               </div>
 
             </div>
 
-            <div className="mt-8 border-t border-gray-100 pt-7">
+            <div className="mt-8 border-t border-[#E9E3D8] pt-7">
 
-              <h3 className="text-sm font-bold text-[#14245c]">
+              <h3 className="text-sm font-bold text-[#25241F]">
                 Description
               </h3>
 

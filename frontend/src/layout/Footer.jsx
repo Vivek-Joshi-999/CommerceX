@@ -1,9 +1,10 @@
+
 import { Link } from "react-router-dom";
 import { Mail, MapPin } from "lucide-react";
 
 function Footer() {
   return (
-    <footer className="border-t border-[#26376f] bg-[#14245c] text-white">
+    <footer className="border-t border-[#A95232] bg-[#C66A43] text-white">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -13,14 +14,13 @@ function Footer() {
             <Link
               to="/"
               className="flex items-center gap-2"
-       >
-
+            >
               <span className="text-base font-bold">
                 CommerceX
               </span>
             </Link>
 
-            <p className="mt-2 max-w-sm text-xs leading-5 text-indigo-100">
+            <p className="mt-2 max-w-sm text-xs leading-5 text-white/80">
               Your everyday marketplace for electronics,
               fashion, home essentials, beauty, sports,
               and accessories.
@@ -36,14 +36,14 @@ function Footer() {
             <div className="mt-2 flex gap-5">
               <Link
                 to="/"
-                className="text-xs text-indigo-100 transition-colors hover:text-white"
+                className="text-xs text-white/80 transition-colors hover:text-[#25241F]"
               >
                 Home
               </Link>
 
               <Link
                 to="/shop"
-                className="text-xs text-indigo-100 transition-colors hover:text-white"
+                className="text-xs text-white/80 transition-colors hover:text-[#25241F]"
               >
                 Shop
               </Link>
@@ -61,10 +61,10 @@ function Footer() {
               <div className="flex items-center gap-2">
                 <MapPin
                   size={15}
-                  className="shrink-0 text-indigo-300"
+                  className="shrink-0 text-white"
                 />
 
-                <span className="text-xs text-indigo-100">
+                <span className="text-xs text-white/80">
                   Jaipur, Rajasthan, India
                 </span>
               </div>
@@ -72,10 +72,10 @@ function Footer() {
               <div className="flex items-center gap-2">
                 <Mail
                   size={15}
-                  className="shrink-0 text-indigo-300"
+                  className="shrink-0 text-white"
                 />
 
-                <span className="text-xs text-indigo-100">
+                <span className="text-xs text-white/80">
                   support@commercex.com
                 </span>
               </div>
@@ -86,8 +86,8 @@ function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <p className="text-center text-[11px] text-indigo-200">
+        <div className="mt-5 border-t border-white/20 pt-4">
+          <p className="text-center text-[11px] text-white/70">
             © {new Date().getFullYear()} CommerceX. All rights reserved.
           </p>
         </div>

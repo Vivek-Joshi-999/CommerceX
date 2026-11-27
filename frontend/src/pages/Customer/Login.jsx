@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -10,6 +11,7 @@ import { loginUser } from "../../services/authService";
 import { mergeGuestCart } from "../../services/cartService";
 
 import { getGuestCart } from "../../services/guestCartService";
+import { clearGuestCart } from "../../services/guestCartService";
 
 function Login() {
   const navigate = useNavigate();
@@ -115,16 +117,16 @@ function Login() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f8f9fd] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm">
+    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#F6F3ED] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#E9E3D8] bg-white p-8 shadow-sm">
 
         {/* Heading */}
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-[#14245c]">
+          <h1 className="text-2xl font-bold text-[#25241F]">
             Welcome Back
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#77736B]">
             Login to continue shopping with CommerceX
           </p>
         </div>
@@ -153,7 +155,7 @@ function Login() {
 
           {/* Email */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#14245c]">
+            <label className="mb-2 block text-sm font-medium text-[#25241F]">
               Email
             </label>
 
@@ -165,13 +167,13 @@ function Login() {
                 setEmail(event.target.value)
               }
               disabled={loading}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-gray-50"
+              className="w-full rounded-lg border border-[#E9E3D8] px-4 py-3 text-sm text-[#25241F] outline-none transition placeholder:text-[#77736B] focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10 disabled:bg-[#F6F3ED]"
             />
           </div>
 
           {/* Password */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#14245c]">
+            <label className="mb-2 block text-sm font-medium text-[#25241F]">
               Password
             </label>
 
@@ -183,7 +185,7 @@ function Login() {
                 setPassword(event.target.value)
               }
               disabled={loading}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-gray-50"
+              className="w-full rounded-lg border border-[#E9E3D8] px-4 py-3 text-sm text-[#25241F] outline-none transition placeholder:text-[#77736B] focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10 disabled:bg-[#F6F3ED]"
             />
           </div>
 
@@ -192,7 +194,7 @@ function Login() {
             type="button"
             onClick={handleLogin}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C66A43] py-3 text-sm font-semibold text-white transition hover:bg-[#A95232] disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? (
               <>
@@ -210,11 +212,11 @@ function Login() {
         </div>
 
         {/* Register */}
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-[#77736B]">
           New user?{" "}
           <Link
             to="/register"
-            className="font-semibold text-indigo-600 hover:text-indigo-700"
+            className="font-semibold text-[#C66A43] transition hover:text-[#A95232]"
           >
             Sign Up
           </Link>

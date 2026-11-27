@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -65,10 +66,10 @@ function OrderDetails() {
   const getStatusClass = (status) => {
     switch (status) {
       case "confirmed":
-        return "bg-blue-50 text-blue-600";
+        return "bg-[#F6F3ED] text-[#A95232]";
 
       case "shipped":
-        return "bg-purple-50 text-purple-600";
+        return "bg-orange-50 text-orange-700";
 
       case "delivered":
         return "bg-green-50 text-green-600";
@@ -77,7 +78,7 @@ function OrderDetails() {
         return "bg-red-50 text-red-600";
 
       default:
-        return "bg-gray-50 text-gray-600";
+        return "bg-[#F6F3ED] text-[#77736B]";
     }
   };
 
@@ -127,18 +128,18 @@ function OrderDetails() {
    */
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fafbff] px-4 py-8 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-[#F6F3ED] px-4 py-8 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl animate-pulse">
-          <div className="h-5 w-32 rounded bg-gray-200" />
+          <div className="h-5 w-32 rounded bg-[#E9E3D8]" />
 
-          <div className="mt-7 h-32 rounded-3xl bg-gray-200" />
+          <div className="mt-7 h-32 rounded-3xl bg-[#E9E3D8]" />
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-            <div className="h-[500px] rounded-3xl bg-gray-200" />
+            <div className="h-[500px] rounded-3xl bg-[#E9E3D8]" />
 
             <div className="space-y-6">
-              <div className="h-40 rounded-3xl bg-gray-200" />
-              <div className="h-48 rounded-3xl bg-gray-200" />
+              <div className="h-40 rounded-3xl bg-[#E9E3D8]" />
+              <div className="h-48 rounded-3xl bg-[#E9E3D8]" />
             </div>
           </div>
         </div>
@@ -151,7 +152,7 @@ function OrderDetails() {
    */
   if (error && !order) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#fafbff] px-4">
+      <main className="flex min-h-screen items-center justify-center bg-[#F6F3ED] px-4">
         <div className="max-w-md text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50">
             <Package
@@ -160,18 +161,18 @@ function OrderDetails() {
             />
           </div>
 
-          <h1 className="mt-5 text-2xl font-bold text-[#14245c]">
+          <h1 className="mt-5 text-2xl font-bold text-[#25241F]">
             Unable to load order
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[#77736B]">
             {error}
           </p>
 
           <button
             type="button"
             onClick={() => navigate("/orders")}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#C66A43] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#A95232]"
           >
             <ArrowLeft size={17} />
             Back to Orders
@@ -186,14 +187,14 @@ function OrderDetails() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fafbff] px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F6F3ED] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
 
         {/* Back */}
         <button
           type="button"
           onClick={() => navigate("/orders")}
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-indigo-600"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#77736B] transition hover:text-[#C66A43]"
         >
           <ArrowLeft size={17} />
           Back to Orders
@@ -207,19 +208,19 @@ function OrderDetails() {
         )}
 
         {/* Order Header */}
-        <section className="mt-7 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+        <section className="mt-7 rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
 
             <div className="min-w-0">
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#77736B]">
                 Order ID
               </p>
 
-              <h1 className="mt-1 break-all text-lg font-bold text-[#14245c]">
+              <h1 className="mt-1 break-all text-lg font-bold text-[#25241F]">
                 #{order._id}
               </h1>
 
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#77736B]">
                 <span className="flex items-center gap-1.5">
                   <CalendarDays size={15} />
                   {formatDateTime(order.createdAt)}
@@ -252,15 +253,15 @@ function OrderDetails() {
           <div className="space-y-6">
 
             {/* Order Items */}
-            <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+            <section className="rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm sm:p-8">
 
               <div className="flex items-center gap-3">
                 <Package
                   size={20}
-                  className="text-indigo-600"
+                  className="text-[#C66A43]"
                 />
 
-                <h2 className="text-lg font-bold text-[#14245c]">
+                <h2 className="text-lg font-bold text-[#25241F]">
                   Order Items
                 </h2>
               </div>
@@ -274,7 +275,7 @@ function OrderDetails() {
                 - No internal scroll
                 - Normal page scrolling
               */}
-              <div className="mt-6 max-h-none overflow-visible pr-0 divide-y divide-gray-100 lg:max-h-[520px] lg:overflow-y-auto lg:pr-2">
+              <div className="mt-6 max-h-none overflow-visible pr-0 divide-y divide-[#E9E3D8] lg:max-h-[520px] lg:overflow-y-auto lg:pr-2">
 
                 {order.items.map((item, index) => (
                   <div
@@ -282,31 +283,31 @@ function OrderDetails() {
                     className="flex gap-4 py-5 first:pt-0 last:pb-0"
                   >
                     {/* Product Image Placeholder */}
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-50">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6F3ED]">
                       <Package
                         size={25}
-                        className="text-gray-400"
+                        className="text-[#77736B]"
                       />
                     </div>
 
                     {/* Product Info */}
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-semibold text-[#14245c]">
+                      <h3 className="text-sm font-semibold text-[#25241F]">
                         {item.name}
                       </h3>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-[#77736B]">
                         Quantity: {item.quantity}
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-[#77736B]">
                         ₹{formatPrice(item.price)} each
                       </p>
                     </div>
 
                     {/* Item Total */}
                     <div className="shrink-0 text-right">
-                      <p className="text-sm font-bold text-[#14245c]">
+                      <p className="text-sm font-bold text-[#25241F]">
                         ₹
                         {formatPrice(
                           item.price * item.quantity
@@ -320,26 +321,26 @@ function OrderDetails() {
             </section>
 
             {/* Shipping Address */}
-            <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+            <section className="rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm sm:p-8">
 
               <div className="flex items-center gap-3">
                 <MapPin
                   size={20}
-                  className="text-indigo-600"
+                  className="text-[#C66A43]"
                 />
 
-                <h2 className="text-lg font-bold text-[#14245c]">
+                <h2 className="text-lg font-bold text-[#25241F]">
                   Shipping Address
                 </h2>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-gray-50 p-5">
+              <div className="mt-5 rounded-2xl bg-[#F6F3ED] p-5">
 
-                <p className="text-sm font-semibold text-[#14245c]">
+                <p className="text-sm font-semibold text-[#25241F]">
                   {order.shippingAddress.name}
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-gray-600">
+                <p className="mt-2 text-sm leading-6 text-[#77736B]">
                   {order.shippingAddress.address}
                   <br />
                   {order.shippingAddress.city},{" "}
@@ -348,7 +349,7 @@ function OrderDetails() {
                   {order.shippingAddress.pincode}
                 </p>
 
-                <p className="mt-3 text-sm font-medium text-gray-600">
+                <p className="mt-3 text-sm font-medium text-[#77736B]">
                   Phone: {order.shippingAddress.phone}
                 </p>
 
@@ -360,15 +361,15 @@ function OrderDetails() {
           <aside className="h-fit space-y-6">
 
             {/* Payment */}
-            <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm">
 
               <div className="flex items-center gap-3">
                 <CreditCard
                   size={20}
-                  className="text-indigo-600"
+                  className="text-[#C66A43]"
                 />
 
-                <h2 className="text-lg font-bold text-[#14245c]">
+                <h2 className="text-lg font-bold text-[#25241F]">
                   Payment
                 </h2>
               </div>
@@ -376,17 +377,17 @@ function OrderDetails() {
               <div className="mt-5 space-y-4">
 
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-[#77736B]">
                     Method
                   </span>
 
-                  <span className="text-sm font-semibold uppercase text-[#14245c]">
+                  <span className="text-sm font-semibold uppercase text-[#25241F]">
                     {order.paymentMethod}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-[#77736B]">
                     Payment Status
                   </span>
 
@@ -404,84 +405,84 @@ function OrderDetails() {
               </div>
             </section>
 
-          {/* Order Total */}
-<section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+            {/* Order Total */}
+            <section className="rounded-3xl border border-[#E9E3D8] bg-white p-6 shadow-sm">
 
-  <h2 className="text-lg font-bold text-[#14245c]">
-    Order Summary
-  </h2>
+              <h2 className="text-lg font-bold text-[#25241F]">
+                Order Summary
+              </h2>
 
-  <div className="mt-5 space-y-4">
+              <div className="mt-5 space-y-4">
 
-    {/* Subtotal */}
-    <div className="flex items-center justify-between gap-4">
-      <span className="text-sm text-gray-500">
-        Subtotal
-      </span>
+                {/* Subtotal */}
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-sm text-[#77736B]">
+                    Subtotal
+                  </span>
 
-      <span className="text-sm font-semibold text-[#14245c]">
-        ₹
-        {formatPrice(
-          order.totalAmount - order.shippingCharge
-        )}
-      </span>
-    </div>
+                  <span className="text-sm font-semibold text-[#25241F]">
+                    ₹
+                    {formatPrice(
+                      order.totalAmount - order.shippingCharge
+                    )}
+                  </span>
+                </div>
 
-    {/* Shipping */}
-    <div className="flex items-center justify-between gap-4">
-      <span className="text-sm text-gray-500">
-        Shipping
-      </span>
+                {/* Shipping */}
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-sm text-[#77736B]">
+                    Shipping
+                  </span>
 
-      {order.shippingCharge === 0 ? (
-        <span className="text-sm font-semibold text-green-600">
-          Free
-        </span>
-      ) : (
-        <span className="text-sm font-semibold text-[#14245c]">
-          ₹{formatPrice(order.shippingCharge)}
-        </span>
-      )}
-    </div>
+                  {order.shippingCharge === 0 ? (
+                    <span className="text-sm font-semibold text-green-600">
+                      Free
+                    </span>
+                  ) : (
+                    <span className="text-sm font-semibold text-[#25241F]">
+                      ₹{formatPrice(order.shippingCharge)}
+                    </span>
+                  )}
+                </div>
 
-    <div className="border-t border-gray-100 pt-4">
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-sm font-semibold text-[#14245c]">
-          Total
-        </span>
+                <div className="border-t border-[#E9E3D8] pt-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-sm font-semibold text-[#25241F]">
+                      Total
+                    </span>
 
-        <span className="text-xl font-bold text-[#14245c]">
-          ₹{formatPrice(order.totalAmount)}
-        </span>
-      </div>
-    </div>
+                    <span className="text-xl font-bold text-[#25241F]">
+                      ₹{formatPrice(order.totalAmount)}
+                    </span>
+                  </div>
+                </div>
 
-  </div>
+              </div>
 
-  <div className="mt-4 flex items-center gap-2 rounded-xl bg-green-50 p-3 text-xs text-green-600">
-    <Truck size={16} />
+              <div className="mt-4 flex items-center gap-2 rounded-xl bg-green-50 p-3 text-xs text-green-600">
+                <Truck size={16} />
 
-    {order.shippingCharge === 0
-      ? "Free shipping applied"
-      : "Shipping included"}
-  </div>
+                {order.shippingCharge === 0
+                  ? "Free shipping applied"
+                  : "Shipping included"}
+              </div>
 
-  {canCancel(order.status) && (
-    <button
-      type="button"
-      disabled={cancelling}
-      onClick={handleCancelOrder}
-      className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 text-sm font-semibold text-red-500 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
-    >
-      <XCircle size={17} />
+              {canCancel(order.status) && (
+                <button
+                  type="button"
+                  disabled={cancelling}
+                  onClick={handleCancelOrder}
+                  className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 text-sm font-semibold text-red-500 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <XCircle size={17} />
 
-      {cancelling
-        ? "Cancelling..."
-        : "Cancel Order"}
-    </button>
-  )}
+                  {cancelling
+                    ? "Cancelling..."
+                    : "Cancel Order"}
+                </button>
+              )}
 
-</section>
+            </section>
           </aside>
         </div>
       </div>

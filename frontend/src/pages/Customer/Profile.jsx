@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -208,7 +209,7 @@ function Profile() {
     return (
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#77736B]">
             Loading profile...
           </p>
         </div>
@@ -228,7 +229,7 @@ function Profile() {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mt-5 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              className="mt-5 rounded-lg bg-[#C66A43] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#A95232]"
             >
               Go Home
             </button>
@@ -243,11 +244,11 @@ function Profile() {
 
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-[#14245c]">
+        <h1 className="text-2xl font-bold text-[#25241F]">
           My Profile
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-[#77736B]">
           Manage your account information
         </p>
       </div>
@@ -267,32 +268,32 @@ function Profile() {
       )}
 
       {/* Profile Card */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-[#E9E3D8] bg-white shadow-sm">
 
         {/* Profile Header */}
-        <div className="border-b border-gray-100 px-6 py-8">
+        <div className="border-b border-[#E9E3D8] px-6 py-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
 
             {/* Avatar */}
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-indigo-50">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#F6F3ED]">
               <User
                 size={36}
                 strokeWidth={1.7}
-                className="text-indigo-600"
+                className="text-[#C66A43]"
               />
             </div>
 
             {/* User Details */}
             <div className="min-w-0">
-              <h2 className="text-xl font-semibold text-[#14245c]">
+              <h2 className="text-xl font-semibold text-[#25241F]">
                 {user.name}
               </h2>
 
-              <p className="mt-1 break-all text-sm text-gray-500">
+              <p className="mt-1 break-all text-sm text-[#77736B]">
                 {user.email}
               </p>
 
-              <span className="mt-2 inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium capitalize text-indigo-600">
+              <span className="mt-2 inline-block rounded-full bg-[#F6F3ED] px-3 py-1 text-xs font-medium capitalize text-[#A95232]">
                 {user.role}
               </span>
             </div>
@@ -304,11 +305,11 @@ function Profile() {
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-semibold text-[#14245c]">
+              <h3 className="text-lg font-semibold text-[#25241F]">
                 Personal Information
               </h3>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-[#77736B]">
                 Your account details
               </p>
             </div>
@@ -317,7 +318,7 @@ function Profile() {
               <button
                 type="button"
                 onClick={handleEdit}
-                className="flex shrink-0 items-center gap-2 rounded-lg border border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 transition hover:bg-indigo-50"
+                className="flex shrink-0 items-center gap-2 rounded-lg border border-[#C66A43] px-4 py-2 text-sm font-medium text-[#C66A43] transition hover:bg-[#F6F3ED]"
               >
                 <Pencil size={15} />
                 Edit
@@ -337,7 +338,7 @@ function Profile() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-gray-700"
+                    className="mb-2 block text-sm font-medium text-[#25241F]"
                   >
                     Full Name
                   </label>
@@ -345,7 +346,7 @@ function Profile() {
                   <div className="relative">
                     <User
                       size={18}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#77736B]"
                     />
 
                     <input
@@ -354,7 +355,7 @@ function Profile() {
                       type="text"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-gray-200 py-3 pl-10 pr-4 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="w-full rounded-lg border border-[#E9E3D8] py-3 pl-10 pr-4 text-sm text-[#25241F] outline-none transition focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10"
                       placeholder="Enter your name"
                     />
                   </div>
@@ -364,7 +365,7 @@ function Profile() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-gray-700"
+                    className="mb-2 block text-sm font-medium text-[#25241F]"
                   >
                     Email Address
                   </label>
@@ -372,7 +373,7 @@ function Profile() {
                   <div className="relative">
                     <Mail
                       size={18}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#77736B]"
                     />
 
                     <input
@@ -381,7 +382,7 @@ function Profile() {
                       type="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full rounded-lg border border-gray-200 py-3 pl-10 pr-4 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="w-full rounded-lg border border-[#E9E3D8] py-3 pl-10 pr-4 text-sm text-[#25241F] outline-none transition focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10"
                       placeholder="Enter your email"
                     />
                   </div>
@@ -394,7 +395,7 @@ function Profile() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex items-center gap-2 rounded-lg bg-[#C66A43] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#A95232] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Save size={16} />
 
@@ -407,7 +408,7 @@ function Profile() {
                   type="button"
                   onClick={handleCancelEdit}
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex items-center gap-2 rounded-lg border border-[#E9E3D8] px-5 py-2.5 text-sm font-medium text-[#25241F] transition hover:bg-[#F6F3ED] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <X size={16} />
                   Cancel
@@ -419,19 +420,19 @@ function Profile() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
 
               {/* Name */}
-              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <div className="rounded-xl border border-[#E9E3D8] bg-[#F6F3ED] p-4">
                 <div className="flex items-center gap-3">
                   <User
                     size={18}
-                    className="text-indigo-500"
+                    className="text-[#C66A43]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#77736B]">
                       Full Name
                     </p>
 
-                    <p className="mt-1 truncate text-sm font-medium text-[#14245c]">
+                    <p className="mt-1 truncate text-sm font-medium text-[#25241F]">
                       {user.name}
                     </p>
                   </div>
@@ -439,19 +440,19 @@ function Profile() {
               </div>
 
               {/* Email */}
-              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <div className="rounded-xl border border-[#E9E3D8] bg-[#F6F3ED] p-4">
                 <div className="flex items-center gap-3">
                   <Mail
                     size={18}
-                    className="text-indigo-500"
+                    className="text-[#C66A43]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#77736B]">
                       Email Address
                     </p>
 
-                    <p className="mt-1 truncate text-sm font-medium text-[#14245c]">
+                    <p className="mt-1 truncate text-sm font-medium text-[#25241F]">
                       {user.email}
                     </p>
                   </div>
@@ -459,19 +460,19 @@ function Profile() {
               </div>
 
               {/* Role */}
-              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <div className="rounded-xl border border-[#E9E3D8] bg-[#F6F3ED] p-4">
                 <div className="flex items-center gap-3">
                   <Shield
                     size={18}
-                    className="text-indigo-500"
+                    className="text-[#C66A43]"
                   />
 
                   <div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#77736B]">
                       Account Type
                     </p>
 
-                    <p className="mt-1 text-sm font-medium capitalize text-[#14245c]">
+                    <p className="mt-1 text-sm font-medium capitalize text-[#25241F]">
                       {user.role}
                     </p>
                   </div>
@@ -479,19 +480,19 @@ function Profile() {
               </div>
 
               {/* Account ID */}
-              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <div className="rounded-xl border border-[#E9E3D8] bg-[#F6F3ED] p-4">
                 <div className="flex items-center gap-3">
                   <User
                     size={18}
-                    className="text-indigo-500"
+                    className="text-[#C66A43]"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#77736B]">
                       Account ID
                     </p>
 
-                    <p className="mt-1 truncate text-sm font-medium text-[#14245c]">
+                    <p className="mt-1 truncate text-sm font-medium text-[#25241F]">
                       {user._id}
                     </p>
                   </div>
@@ -502,13 +503,13 @@ function Profile() {
         </div>
 
         {/* Account Actions */}
-        <div className="border-t border-gray-100 px-6 py-8">
+        <div className="border-t border-[#E9E3D8] px-6 py-8">
 
-          <h3 className="text-lg font-semibold text-[#14245c]">
+          <h3 className="text-lg font-semibold text-[#25241F]">
             Account Actions
           </h3>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[#77736B]">
             Manage your account session and account status
           </p>
 
@@ -518,7 +519,7 @@ function Profile() {
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="flex items-center justify-center gap-2 rounded-lg border border-[#E9E3D8] px-5 py-2.5 text-sm font-medium text-[#25241F] transition hover:bg-[#F6F3ED]"
             >
               <LogOut size={16} />
               Logout
@@ -544,7 +545,7 @@ function Profile() {
       {/* Delete Confirmation Popup */}
       {showDeletePopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#E9E3D8] bg-white p-6 shadow-xl">
 
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50">
               <Trash2
@@ -553,11 +554,11 @@ function Profile() {
               />
             </div>
 
-            <h2 className="mt-5 text-xl font-semibold text-gray-900">
+            <h2 className="mt-5 text-xl font-semibold text-[#25241F]">
               Delete Account?
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-gray-600">
+            <p className="mt-2 text-sm leading-6 text-[#77736B]">
               This action will permanently delete your account.
               You will need to create a new account if you want
               to use CommerceX again.
@@ -571,7 +572,7 @@ function Profile() {
                 onClick={() =>
                   setShowDeletePopup(false)
                 }
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg border border-[#E9E3D8] px-4 py-2.5 text-sm font-medium text-[#25241F] transition hover:bg-[#F6F3ED] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Cancel
               </button>

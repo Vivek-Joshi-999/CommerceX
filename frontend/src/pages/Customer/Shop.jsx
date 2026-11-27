@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -59,7 +60,7 @@ function Shop() {
         : "Explore our collection of products and find something that fits your needs.";
 
   return (
-    <main className="min-h-screen bg-[#fafbff] px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F6F3ED] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Page Header */}
@@ -68,17 +69,17 @@ function Shop() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <p className="text-sm font-semibold text-indigo-600">
+          <p className="text-sm font-semibold text-[#C66A43]">
             {subcategory || category
               ? "Browse Category"
               : "CommerceX Store"}
           </p>
 
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#14245c] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#25241F] sm:text-4xl">
             {pageTitle}
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#77736B]">
             {pageDescription}
           </p>
         </motion.div>
@@ -89,7 +90,7 @@ function Shop() {
             {[...Array(10)].map((_, index) => (
               <div
                 key={index}
-                className="aspect-[4/5] animate-pulse rounded-2xl bg-gray-200"
+                className="aspect-[4/5] animate-pulse rounded-2xl bg-[#E9E3D8]"
               />
             ))}
           </div>
@@ -108,8 +109,8 @@ function Shop() {
         {!loading &&
           !error &&
           products.length === 0 && (
-            <div className="mt-10 rounded-2xl border border-gray-100 bg-white p-10 text-center shadow-sm">
-              <h2 className="text-lg font-semibold text-[#14245c]">
+            <div className="mt-10 rounded-2xl border border-[#E9E3D8] bg-white p-10 text-center shadow-sm">
+              <h2 className="text-lg font-semibold text-[#25241F]">
                 {search
                   ? "No matching products found"
                   : category
@@ -117,7 +118,7 @@ function Shop() {
                     : "No products available"}
               </h2>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#77736B]">
                 {search
                   ? `We couldn't find any products matching "${search}".`
                   : category

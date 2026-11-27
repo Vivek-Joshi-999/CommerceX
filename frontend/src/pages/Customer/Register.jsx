@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CheckCircle, XCircle, Loader2 } from "lucide-react";
@@ -75,16 +76,16 @@ function Register() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f8f9fd] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm">
+    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#F6F3ED] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#E9E3D8] bg-white p-8 shadow-sm">
 
         {/* Heading */}
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-[#14245c]">
+          <h1 className="text-2xl font-bold text-[#25241F]">
             Create Account
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#77736B]">
             Join CommerceX and start shopping
           </p>
         </div>
@@ -113,7 +114,7 @@ function Register() {
 
           {/* Name */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#14245c]">
+            <label className="mb-2 block text-sm font-medium text-[#25241F]">
               Name
             </label>
 
@@ -123,13 +124,13 @@ function Register() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               disabled={loading}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-gray-50"
+              className="w-full rounded-lg border border-[#E9E3D8] px-4 py-3 text-sm text-[#25241F] outline-none transition placeholder:text-[#77736B] focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10 disabled:bg-[#F6F3ED]"
             />
           </div>
 
           {/* Email */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#14245c]">
+            <label className="mb-2 block text-sm font-medium text-[#25241F]">
               Email
             </label>
 
@@ -139,13 +140,13 @@ function Register() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               disabled={loading}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-gray-50"
+              className="w-full rounded-lg border border-[#E9E3D8] px-4 py-3 text-sm text-[#25241F] outline-none transition placeholder:text-[#77736B] focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10 disabled:bg-[#F6F3ED]"
             />
           </div>
 
           {/* Password */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#14245c]">
+            <label className="mb-2 block text-sm font-medium text-[#25241F]">
               Password
             </label>
 
@@ -156,10 +157,10 @@ function Register() {
               onChange={(event) => setPassword(event.target.value)}
               disabled={loading}
               minLength={8}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-gray-50"
+              className="w-full rounded-lg border border-[#E9E3D8] px-4 py-3 text-sm text-[#25241F] outline-none transition placeholder:text-[#77736B] focus:border-[#C66A43] focus:ring-2 focus:ring-[#C66A43]/10 disabled:bg-[#F6F3ED]"
             />
 
-            <p className="mt-1.5 text-xs text-slate-400">
+            <p className="mt-1.5 text-xs text-[#77736B]">
               Minimum 8 characters
             </p>
           </div>
@@ -169,7 +170,7 @@ function Register() {
             type="button"
             onClick={handleRegister}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C66A43] py-3 text-sm font-semibold text-white transition hover:bg-[#A95232] disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? (
               <>
@@ -187,11 +188,11 @@ function Register() {
         </div>
 
         {/* Login */}
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-[#77736B]">
           Already have an account?{" "}
           <Link
             to="/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-700"
+            className="font-semibold text-[#C66A43] transition hover:text-[#A95232]"
           >
             Login
           </Link>

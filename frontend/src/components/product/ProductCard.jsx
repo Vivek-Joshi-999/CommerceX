@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -51,14 +52,12 @@ function ProductCard({ product }) {
     <motion.div
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
-      className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
+      className="group overflow-hidden rounded-2xl border border-[#E9E3D8]  bg-[#F6F3ED] shadow-sm transition-shadow duration-200 hover:shadow-md"
     >
-      {/* =========================================
-          PRODUCT IMAGE
-      ========================================= */}
+      {/* PRODUCT IMAGE */}
 
       <Link to={`/product/${product._id}`}>
-        <div className="relative aspect-square overflow-hidden bg-gray-50">
+        <div className="relative aspect-square overflow-hidden bg-white">
 
           <img
             src={product.image}
@@ -69,31 +68,27 @@ function ProductCard({ product }) {
         </div>
       </Link>
 
-      {/* =========================================
-          PRODUCT INFORMATION
-      ========================================= */}
+      {/* PRODUCT INFORMATION */}
 
       <div className="p-4">
 
         <Link to={`/product/${product._id}`}>
 
-          <p className="text-xs font-medium text-indigo-600">
+          <p className="text-xs font-medium text-[#C66A43]">
             {product.category}
           </p>
 
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#14245c] transition-colors duration-200 group-hover:text-indigo-600">
+          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#25241F] transition-colors duration-200 group-hover:text-[#C66A43]">
             {product.name}
           </h3>
 
         </Link>
 
-        {/* =========================================
-            PRICE + CART
-        ========================================= */}
+        {/* PRICE + CART */}
 
         <div className="mt-3 flex items-center justify-between gap-3">
 
-          <span className="text-base font-bold text-[#14245c]">
+          <span className="text-base font-bold text-[#25241F]">
             ₹{formatPrice(product.price)}
           </span>
 
@@ -121,7 +116,7 @@ function ProductCard({ product }) {
             className={`flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-white transition-all duration-200 ${
               isAdded
                 ? "bg-green-500"
-                : "bg-indigo-600 hover:bg-indigo-700"
+                : "bg-[#C66A43] hover:bg-[#A95232]"
             } disabled:cursor-not-allowed disabled:opacity-70`}
           >
 

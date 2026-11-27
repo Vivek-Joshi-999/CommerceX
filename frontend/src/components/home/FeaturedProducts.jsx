@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -38,18 +39,18 @@ function FeaturedProducts() {
           className="flex items-end justify-between"
         >
           <div>
-            <p className="text-sm font-semibold text-indigo-600">
+            <p className="text-sm font-semibold text-[#C66A43]">
               Featured Products
             </p>
 
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#14245c] sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#25241F] sm:text-3xl">
               Popular Picks
             </h2>
           </div>
 
           <Link
             to="/shop"
-            className="hidden items-center gap-1 text-sm font-semibold text-indigo-600 transition-colors hover:text-purple-600 sm:flex"
+            className="hidden items-center gap-1 text-sm font-semibold text-[#C66A43] transition-colors hover:text-[#25241F] sm:flex"
           >
             View All
             <ArrowRight size={16} />
@@ -62,12 +63,12 @@ function FeaturedProducts() {
             {[...Array(10)].map((_, index) => (
               <div
                 key={index}
-                className="aspect-square animate-pulse rounded-2xl bg-gray-200"
+                className="aspect-square animate-pulse rounded-2xl bg-[#F6F3ED]"
               />
             ))}
           </div>
         ) : products.length === 0 ? (
-          <p className="mt-7 text-sm text-gray-500">
+          <p className="mt-7 text-sm text-[#77736B]">
             No products available.
           </p>
         ) : (

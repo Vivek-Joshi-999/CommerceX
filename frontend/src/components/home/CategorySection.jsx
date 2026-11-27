@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -62,7 +63,7 @@ function CategorySection() {
   };
 
   return (
-    <section className="bg-white px-4 py-12 sm:px-6 lg:px-8">
+    <section className="bg-[#F6F3ED] px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <motion.div
@@ -73,11 +74,11 @@ function CategorySection() {
           className="flex items-end justify-between"
         >
           <div>
-            <p className="text-sm font-semibold text-indigo-600">
+            <p className="text-sm font-semibold text-[#C66A43]">
               Browse Categories
             </p>
 
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#14245c] sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#25241F] sm:text-3xl">
               Shop by Category
             </h2>
           </div>
@@ -85,7 +86,7 @@ function CategorySection() {
           <button
             type="button"
             onClick={() => navigate("/shop")}
-            className="hidden text-sm font-semibold text-indigo-600 transition-colors hover:text-purple-600 sm:block"
+            className="hidden text-sm font-semibold text-[#C66A43] transition-colors hover:text-[#25241F] sm:block"
           >
             View All
           </button>
@@ -112,7 +113,7 @@ function CategorySection() {
                 className={`group rounded-2xl border border-gray-100 ${category.color} p-5 text-center shadow-sm transition-shadow duration-200 hover:shadow-md`}
               >
                 <div
-                  className={`mx-auto flex  h-16 w-16 items-center justify-center rounded-2xl ${category.iconBg}`}
+                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl ${category.iconBg}`}
                 >
                   <Icon
                     size={30}

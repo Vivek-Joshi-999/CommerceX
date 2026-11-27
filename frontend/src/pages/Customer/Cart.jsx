@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -337,7 +338,7 @@ function Cart() {
         <div className="flex min-h-[400px] items-center justify-center">
           <Loader2
             size={28}
-            className="animate-spin text-indigo-600"
+            className="animate-spin text-[#C66A43]"
           />
         </div>
       </section>
@@ -349,18 +350,18 @@ function Cart() {
     return (
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
-          <h1 className="text-2xl font-bold text-[#14245c]">
+          <h1 className="text-2xl font-bold text-[#25241F]">
             Your cart is empty
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[#77736B]">
             Add some products to your cart and they
             will appear here.
           </p>
 
           <Link
             to="/shop"
-            className="mt-6 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-indigo-700"
+            className="mt-6 rounded-lg bg-[#C66A43] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#A95232]"
           >
             Continue Shopping
           </Link>
@@ -376,11 +377,11 @@ function Cart() {
       {showLoginPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-xl font-semibold text-[#25241F]">
               Login Required
             </h2>
 
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-[#77736B]">
               Please login to continue with checkout.
             </p>
 
@@ -390,7 +391,7 @@ function Cart() {
                 onClick={() =>
                   setShowLoginPopup(false)
                 }
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                className="rounded-lg border border-[#E9E3D8] px-4 py-2 text-sm font-medium text-[#77736B] transition-colors hover:bg-[#F6F3ED]"
               >
                 Cancel
               </button>
@@ -398,7 +399,7 @@ function Cart() {
               <button
                 type="button"
                 onClick={() => navigate("/login")}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+                className="rounded-lg bg-[#C66A43] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#A95232]"
               >
                 Login
               </button>
@@ -417,11 +418,11 @@ function Cart() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#14245c]">
+          <h1 className="text-2xl font-bold text-[#25241F]">
             Shopping Cart
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[#77736B]">
             {cart.length}{" "}
             {cart.length === 1
               ? "item"
@@ -447,12 +448,12 @@ function Cart() {
           {cart.map((item) => (
             <div
               key={item.product._id}
-              className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm"
+              className="flex gap-4 rounded-2xl border border-[#E9E3D8] bg-white p-4 shadow-sm"
             >
               {/* Product Image */}
               <Link
                 to={`/product/${item.product._id}`}
-                className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gray-50"
+                className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white"
               >
                 <img
                   src={item.product.image}
@@ -464,18 +465,18 @@ function Cart() {
               {/* Product Details */}
               <div className="flex min-w-0 flex-1 flex-col justify-between">
                 <div>
-                  <p className="text-xs font-medium text-indigo-600">
+                  <p className="text-xs font-medium text-[#C66A43]">
                     {item.product.category}
                   </p>
 
                   <Link
                     to={`/product/${item.product._id}`}
-                    className="mt-1 block text-sm font-semibold text-[#14245c] hover:text-indigo-600"
+                    className="mt-1 block text-sm font-semibold text-[#25241F] hover:text-[#C66A43]"
                   >
                     {item.product.name}
                   </Link>
 
-                  <p className="mt-1 text-sm font-bold text-[#14245c]">
+                  <p className="mt-1 text-sm font-bold text-[#25241F]">
                     ₹{formatPrice(item.product.price)}
                   </p>
                 </div>
@@ -484,7 +485,7 @@ function Cart() {
                 <div className="mt-3 flex items-center justify-between">
 
                   {/* Quantity */}
-                  <div className="flex items-center rounded-lg border border-gray-200">
+                  <div className="flex items-center rounded-lg border border-[#E9E3D8]">
                     <button
                       type="button"
                       onClick={() =>
@@ -493,13 +494,13 @@ function Cart() {
                         )
                       }
                       disabled={actionLoading}
-                      className="flex h-8 w-8 items-center justify-center text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                      className="flex h-8 w-8 items-center justify-center text-[#77736B] transition hover:bg-[#F6F3ED] disabled:opacity-50"
                       aria-label="Decrease quantity"
                     >
                       <Minus size={14} />
                     </button>
 
-                    <span className="w-8 text-center text-sm font-medium text-gray-700">
+                    <span className="w-8 text-center text-sm font-medium text-[#25241F]">
                       {item.quantity}
                     </span>
 
@@ -511,7 +512,7 @@ function Cart() {
                         )
                       }
                       disabled={actionLoading}
-                      className="flex h-8 w-8 items-center justify-center text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                      className="flex h-8 w-8 items-center justify-center text-[#77736B] transition hover:bg-[#F6F3ED] disabled:opacity-50"
                       aria-label="Increase quantity"
                     >
                       <Plus size={14} />
@@ -539,25 +540,25 @@ function Cart() {
         </div>
 
         {/* Order Summary */}
-        <div className="h-fit rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-[#14245c]">
+        <div className="h-fit rounded-2xl border border-[#E9E3D8] bg-white p-6 shadow-sm">
+          <h2 className="text-lg font-semibold text-[#25241F]">
             Order Summary
           </h2>
 
           {/* Subtotal */}
           <div className="mt-6 flex items-center justify-between text-sm">
-            <span className="text-gray-500">
+            <span className="text-[#77736B]">
               Subtotal
             </span>
 
-            <span className="font-semibold text-[#14245c]">
+            <span className="font-semibold text-[#25241F]">
               ₹{formatPrice(subtotal)}
             </span>
           </div>
 
           {/* Shipping */}
           <div className="mt-4 flex items-center justify-between text-sm">
-            <span className="text-gray-500">
+            <span className="text-[#77736B]">
               Shipping
             </span>
 
@@ -566,7 +567,7 @@ function Cart() {
                 Free
               </span>
             ) : (
-              <span className="font-semibold text-[#14245c]">
+              <span className="font-semibold text-[#25241F]">
                 ₹{formatPrice(shippingCharge)}
               </span>
             )}
@@ -574,7 +575,7 @@ function Cart() {
 
           {/* Free Shipping Message */}
           {subtotal < 499 && (
-            <p className="mt-3 rounded-lg bg-indigo-50 px-3 py-2 text-xs leading-5 text-indigo-600">
+            <p className="mt-3 rounded-lg bg-[#F6F3ED] px-3 py-2 text-xs leading-5 text-[#A95232]">
               Add ₹
               {formatPrice(
                 amountForFreeShipping
@@ -585,19 +586,19 @@ function Cart() {
 
           {subtotal >= 499 && (
             <p className="mt-3 rounded-lg bg-green-50 px-3 py-2 text-xs font-medium text-green-600">
-              You qualify for free shipping!
+              Free shipping on orders of ₹499 or more. 
             </p>
           )}
 
-          <div className="my-5 border-t border-gray-100" />
+          <div className="my-5 border-t border-[#E9E3D8]" />
 
           {/* Total */}
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-[#14245c]">
+            <span className="font-semibold text-[#25241F]">
               Total
             </span>
 
-            <span className="text-xl font-bold text-[#14245c]">
+            <span className="text-xl font-bold text-[#25241F]">
               ₹{formatPrice(total)}
             </span>
           </div>
@@ -606,7 +607,7 @@ function Cart() {
           <button
             type="button"
             onClick={handleCheckout}
-            className="mt-6 w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="mt-6 w-full rounded-lg bg-[#C66A43] py-3 text-sm font-semibold text-white transition hover:bg-[#A95232]"
           >
             Proceed to Checkout
           </button>

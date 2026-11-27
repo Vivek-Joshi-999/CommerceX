@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -57,10 +58,10 @@ function Orders() {
   const getStatusClass = (status) => {
     switch (status) {
       case "confirmed":
-        return "bg-blue-50 text-blue-600";
+        return "bg-[#F6F3ED] text-[#A95232]";
 
       case "shipped":
-        return "bg-purple-50 text-purple-600";
+        return "bg-[#F6F3ED] text-[#C66A43]";
 
       case "delivered":
         return "bg-green-50 text-green-600";
@@ -69,7 +70,7 @@ function Orders() {
         return "bg-red-50 text-red-600";
 
       default:
-        return "bg-gray-50 text-gray-600";
+        return "bg-[#F6F3ED] text-[#77736B]";
     }
   };
 
@@ -124,7 +125,7 @@ function Orders() {
     return (
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#77736B]">
             Loading orders...
           </p>
         </div>
@@ -137,11 +138,11 @@ function Orders() {
 
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-[#14245c]">
+        <h1 className="text-2xl font-bold text-[#25241F]">
           My Orders
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-[#77736B]">
           View and manage your orders
         </p>
       </div>
@@ -155,21 +156,21 @@ function Orders() {
 
       {/* Empty Orders */}
       {orders.length === 0 ? (
-        <div className="mt-8 flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-6 text-center shadow-sm">
+        <div className="mt-8 flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-[#E9E3D8] bg-white px-6 text-center shadow-sm">
 
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6F3ED]">
             <Package
               size={30}
-              className="text-indigo-600"
+              className="text-[#C66A43]"
               strokeWidth={1.7}
             />
           </div>
 
-          <h2 className="mt-5 text-lg font-semibold text-[#14245c]">
+          <h2 className="mt-5 text-lg font-semibold text-[#25241F]">
             No orders yet
           </h2>
 
-          <p className="mt-2 max-w-sm text-sm text-gray-500">
+          <p className="mt-2 max-w-sm text-sm text-[#77736B]">
             You haven't placed any orders yet.
             Start shopping to see your orders here.
           </p>
@@ -177,7 +178,7 @@ function Orders() {
           <button
             type="button"
             onClick={() => navigate("/shop")}
-            className="mt-6 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+            className="mt-6 rounded-lg bg-[#C66A43] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#A95232]"
           >
             Start Shopping
           </button>
@@ -188,19 +189,19 @@ function Orders() {
           {orders.map((order) => (
             <div
               key={order._id}
-              className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
+              className="overflow-hidden rounded-2xl border border-[#E9E3D8] bg-white shadow-sm"
             >
 
               {/* Order Header */}
-              <div className="border-b border-gray-100 px-5 py-5 sm:px-6">
+              <div className="border-b border-[#E9E3D8] px-5 py-5 sm:px-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                   <div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#77736B]">
                       Order ID
                     </p>
 
-                    <p className="mt-1 break-all text-sm font-semibold text-[#14245c]">
+                    <p className="mt-1 break-all text-sm font-semibold text-[#25241F]">
                       #{order._id}
                     </p>
                   </div>
@@ -222,19 +223,19 @@ function Orders() {
 
                   {/* Date */}
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F3ED]">
                       <CalendarDays
                         size={18}
-                        className="text-indigo-500"
+                        className="text-[#C66A43]"
                       />
                     </div>
 
                     <div>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-[#77736B]">
                         Ordered On
                       </p>
 
-                      <p className="mt-1 text-sm font-medium text-[#14245c]">
+                      <p className="mt-1 text-sm font-medium text-[#25241F]">
                         {formatDate(order.createdAt)}
                       </p>
                     </div>
@@ -242,19 +243,19 @@ function Orders() {
 
                   {/* Items */}
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F3ED]">
                       <Package
                         size={18}
-                        className="text-indigo-500"
+                        className="text-[#C66A43]"
                       />
                     </div>
 
                     <div>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-[#77736B]">
                         Items
                       </p>
 
-                      <p className="mt-1 text-sm font-medium text-[#14245c]">
+                      <p className="mt-1 text-sm font-medium text-[#25241F]">
                         {order.items.length}{" "}
                         {order.items.length === 1
                           ? "item"
@@ -265,19 +266,19 @@ function Orders() {
 
                   {/* Order Total */}
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F3ED]">
                       <CreditCard
                         size={18}
-                        className="text-indigo-500"
+                        className="text-[#C66A43]"
                       />
                     </div>
 
                     <div>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-[#77736B]">
                         Order Total
                       </p>
 
-                      <p className="mt-1 text-sm font-semibold text-[#14245c]">
+                      <p className="mt-1 text-sm font-semibold text-[#25241F]">
                         ₹{formatPrice(order.totalAmount)}
                       </p>
                     </div>
@@ -285,12 +286,12 @@ function Orders() {
                 </div>
 
                 {/* Payment */}
-                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
-                  <span className="text-xs text-gray-500">
+                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#E9E3D8] pt-5">
+                  <span className="text-xs text-[#77736B]">
                     Payment:
                   </span>
 
-                  <span className="rounded-full bg-gray-50 px-3 py-1 text-xs font-medium uppercase text-gray-600">
+                  <span className="rounded-full bg-[#F6F3ED] px-3 py-1 text-xs font-medium uppercase text-[#77736B]">
                     {order.paymentMethod}
                   </span>
 
@@ -313,7 +314,7 @@ function Orders() {
                     onClick={() =>
                       navigate(`/orders/${order._id}`)
                     }
-                    className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+                    className="flex items-center gap-2 rounded-lg bg-[#C66A43] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#A95232]"
                   >
                     View Details
                     <ChevronRight size={16} />

@@ -1,15 +1,14 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 function Hero() {
   return (
     <section className="bg-white px-4 pt-5 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-gradient-to-br from-[#bbcbfc] via-[#f8f8ff] to-[#eef5ff]">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#F6F3ED]">
         <div className="grid min-h-[430px] items-center gap-8 px-6 py-12 sm:px-10 lg:grid-cols-2 lg:px-12 lg:py-10">
 
-          {/* =========================
-              LEFT CONTENT
-          ========================== */}
+          {/* LEFT CONTENT */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
@@ -17,22 +16,22 @@ function Hero() {
             className="max-w-xl"
           >
             {/* Badge */}
-            <span className="inline-flex rounded-full bg-indigo-100/80 px-3 py-1.5 text-xs font-medium text-indigo-600">
+            <span className="inline-flex rounded-full bg-[#E9E3D8] px-3 py-1.5 text-xs font-medium text-[#C66A43]">
               Welcome to CommerceX
             </span>
 
             {/* Heading */}
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#13245c] sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#25241F] sm:text-5xl">
               Find what you need.
               <br />
 
-              <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">
+              <span className="text-[#C66A43]">
                 Discover more.
               </span>
             </h1>
 
             {/* Description */}
-            <p className="mt-5 max-w-lg text-sm leading-6 text-slate-500 sm:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-6 text-[#77736B] sm:text-base">
               Explore amazing products, get smart recommendations, and enjoy a
               seamless shopping experience.
             </p>
@@ -40,7 +39,7 @@ function Hero() {
             {/* Explore Button */}
             <button
               type="button"
-              className="group mt-5 flex items-center gap-2 text-sm font-semibold text-indigo-600"
+              className="group mt-5 flex items-center gap-2 text-sm font-semibold text-[#C66A43]"
             >
               Explore Products
 
@@ -51,9 +50,7 @@ function Hero() {
             </button>
           </motion.div>
 
-          {/* =========================
-              RIGHT PRODUCT VISUAL
-          ========================== */}
+          {/* RIGHT PRODUCT VISUAL */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -64,17 +61,13 @@ function Hero() {
             className="relative mx-auto h-[320px] w-full max-w-[520px]"
           >
             {/* Background Blob */}
-            <div className="absolute left-24 top-8 h-64 w-64 rounded-full bg-indigo-100/70 blur-sm" />
+            <div className="absolute left-24 top-8 h-64 w-64 rounded-full bg-[#E9E3D8] blur-sm" />
 
-            <div className="absolute right-8 top-4 h-52 w-52 rounded-full bg-blue-100/70" />
+            <div className="absolute right-8 top-4 h-52 w-52 rounded-full bg-[#EDE7DE]" />
 
-            {/* =========================
-                HEADPHONES
-            ========================== */}
+            {/* HEADPHONES */}
             <motion.div
-              animate={{
-                y: [0, -6, 0],
-              }}
+              animate={{ y: [0, -6, 0] }}
               transition={{
                 duration: 4.5,
                 repeat: Infinity,
@@ -89,13 +82,9 @@ function Hero() {
               />
             </motion.div>
 
-            {/* =========================
-                LAPTOP
-            ========================== */}
+            {/* LAPTOP */}
             <motion.div
-              animate={{
-                y: [0, -7, 0],
-              }}
+              animate={{ y: [0, -7, 0] }}
               transition={{
                 duration: 4,
                 repeat: Infinity,
@@ -110,13 +99,9 @@ function Hero() {
               />
             </motion.div>
 
-            {/* =========================
-                SMARTPHONE
-            ========================== */}
+            {/* SMARTPHONE */}
             <motion.div
-              animate={{
-                y: [0, -5, 0],
-              }}
+              animate={{ y: [0, -5, 0] }}
               transition={{
                 duration: 3.8,
                 repeat: Infinity,
@@ -131,13 +116,9 @@ function Hero() {
               />
             </motion.div>
 
-            {/* =========================
-                shirt
-            ========================== */}
+            {/* SHIRT */}
             <motion.div
-              animate={{
-                y: [0, 5, 0],
-              }}
+              animate={{ y: [0, 5, 0] }}
               transition={{
                 duration: 4.2,
                 repeat: Infinity,
@@ -147,19 +128,17 @@ function Hero() {
             >
               <img
                 src="https://i.pinimg.com/1200x/18/8a/78/188a7865d09ddad91304b93acc941906.jpg"
-                alt="Sneakers"
+                alt="Shirt"
                 className="h-full w-full rounded-2xl object-contain"
               />
             </motion.div>
 
-            {/* =========================
-                DECORATIVE DOTS
-            ========================== */}
-            <div className="absolute left-4 top-28 h-3 w-3 rounded-full bg-indigo-300" />
+            {/* DECORATIVE DOTS */}
+            <div className="absolute left-4 top-28 h-3 w-3 rounded-full bg-[#C66A43]" />
 
-            <div className="absolute right-0 top-20 h-2 w-2 rounded-full bg-purple-300" />
+            <div className="absolute right-0 top-20 h-2 w-2 rounded-full bg-[#D7CABC]" />
 
-            <div className="absolute bottom-2 left-10 h-3 w-3 rounded-full bg-blue-200" />
+            <div className="absolute bottom-2 left-10 h-3 w-3 rounded-full bg-[#D7CABC]" />
           </motion.div>
         </div>
       </div>

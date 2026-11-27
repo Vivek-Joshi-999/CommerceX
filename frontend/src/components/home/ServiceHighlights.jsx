@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   Headphones,
@@ -32,7 +33,7 @@ const services = [
 function ServiceHighlights() {
   return (
     <section className="bg-white px-4 py-8 sm:px-6 lg:px-8">
-      <div className="gap-5 mx-auto grid max-w-7xl grid-cols-1 divide-y divide-gray-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 divide-y divide-[#E9E3D8] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
         {services.map((service, index) => {
           const Icon = service.icon;
 
@@ -46,24 +47,24 @@ function ServiceHighlights() {
                 duration: 0.35,
                 delay: index * 0.08,
               }}
-              className="flex items-center gap-4 px-5 py-5 lg:px-8 bg-indigo-100 rounded-xl "
+              className="flex items-center gap-4 rounded-xl bg-[#F6F3ED] px-5 py-5 transition-colors duration-300 hover:bg-[#EDE7DE] lg:px-8"
             >
               {/* Icon */}
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-100">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white">
                 <Icon
                   size={25}
                   strokeWidth={1.8}
-                  className="text-indigo-600"
+                  className="text-[#C66A43]"
                 />
               </div>
 
               {/* Text */}
               <div>
-                <h3 className="text-sm font-semibold text-[#14245c]">
+                <h3 className="text-sm font-semibold text-[#25241F]">
                   {service.title}
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#77736B]">
                   {service.description}
                 </p>
               </div>
