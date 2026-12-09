@@ -7,9 +7,6 @@ import {
   ShoppingCart,
   User,
   X,
-  LogOut,
-  LayoutDashboard,
-  Package,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,25 +14,34 @@ function Navbar() {
   const navigate = useNavigate();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState(null);
+  const [search, setSearch] = useState("");
+
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return Boolean(localStorage.getItem("token"));
+  });
+
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  });
 
   // Check authentication and user role
-  const checkAuth = () => {
-    const token = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
-
-    setIsLoggedIn(!!token);
-
-    try {
-      setUser(storedUser ? JSON.parse(storedUser) : null);
-    } catch {
-      setUser(null);
-    }
-  };
-
   useEffect(() => {
+    const checkAuth = () => {
+      setIsLoggedIn(Boolean(localStorage.getItem("token")));
+
+      try {
+        setUser(
+          JSON.parse(localStorage.getItem("user") || "null")
+        );
+      } catch {
+        setUser(null);
+      }
+    };
+
     checkAuth();
 
     window.addEventListener("storage", checkAuth);
@@ -47,7 +53,20 @@ function Navbar() {
     };
   }, []);
 
-  const isAdmin = user?.role === "admin";
+  // Search products
+  const handleSearch = (event) => {
+    event.preventDefault();
+
+    const trimmedSearch = search.trim();
+
+    if (!trimmedSearch) {
+      navigate("/shop");
+    } else {
+      navigate(`/shop?search=${encodeURIComponent(trimmedSearch)}`);
+    }
+
+    setIsMenuOpen(false);
+  };
 
   // Logout
   const handleLogout = () => {
@@ -57,212 +76,238 @@ function Navbar() {
     setIsLoggedIn(false);
     setUser(null);
     setIsMenuOpen(false);
-    setIsProfileOpen(false);
 
     window.dispatchEvent(new Event("authChange"));
+
     navigate("/");
   };
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-    setIsProfileOpen(false);
-  };
+  const isAdmin = user?.role === "admin";
 
   const navLinkClass = ({ isActive }) =>
-    `transition-colors duration-200 ${
+    `relative py-5 text-sm font-medium transition-colors duration-200 ${
       isActive
-        ? "text-orange-400 font-semibold"
-        : "text-white hover:text-orange-400"
+        ? "text-[#25241F]"
+        : "text-white hover:text-[#25241F]"
     }`;
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#14245c] shadow-lg">
+    <nav className="sticky top-0 z-50 border-b border-[#A95232] bg-[#C66A43] shadow-lg">
+
       <div className="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
 
         {/* Logo */}
-        <Link
-          to={isAdmin ? "/admin/dashboard" : "/"}
-          onClick={closeMenu}
-          className="flex shrink-0 items-center"
-        >
-          <span className="text-2xl font-extrabold tracking-tight text-white">
-            Commerce<span className="text-orange-400">X</span>
+        <Link to="/" className="flex shrink-0 items-center gap-2">
+          <img
+            src="/logo.png"
+            alt="CommerceX"
+            className="h-8 w-8 object-contain"
+          />
+
+          <span className="text-lg font-bold tracking-tight text-white">
+            CommerceX
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="ml-10 hidden items-center gap-8 md:flex">
+        <div className="ml-12 hidden items-center gap-8 md:flex">
+
           {!isAdmin && (
             <>
               <NavLink to="/" className={navLinkClass}>
-                Home
+                {({ isActive }) => (
+                  <>
+                    Home
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active"
+                        className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[#25241F]"
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
 
               <NavLink to="/shop" className={navLinkClass}>
-                Shop
+                {({ isActive }) => (
+                  <>
+                    Shop
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active"
+                        className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[#25241F]"
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             </>
           )}
 
-          {isAdmin && (
-            <NavLink to="/admin/dashboard" className={navLinkClass}>
-              Dashboard
-            </NavLink>
-          )}
         </div>
 
         {/* Desktop Right Section */}
-        <div className="ml-auto hidden items-center gap-5 md:flex">
+        <div className="ml-auto hidden items-center gap-3 md:flex">
 
-          {/* Desktop Search */}
+          {/* Search - Customers Only */}
           {!isAdmin && (
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const searchValue = e.currentTarget.search.value.trim();
-
-                navigate(
-                  searchValue
-                    ? `/shop?search=${encodeURIComponent(searchValue)}`
-                    : "/shop"
-                );
-              }}
-              className="flex items-center overflow-hidden rounded-full bg-white"
+              onSubmit={handleSearch}
+              className="group flex h-10 w-64 items-center rounded-full border border-white/40 bg-white px-4 focus-within:border-[#25241F] focus-within:ring-2 focus-within:ring-white/30"
             >
-              <input
-                type="text"
-                name="search"
-                placeholder="Search products..."
-                className="w-44 bg-transparent px-4 py-2 text-sm text-gray-800 outline-none"
+              <Search
+                size={17}
+                className="mr-2 shrink-0 text-[#77736B]"
               />
 
-              <button
-                type="submit"
-                aria-label="Search products"
-                className="px-3 text-[#14245c] hover:text-orange-500"
-              >
-                <Search size={19} />
-              </button>
+              <input
+                type="text"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search products..."
+                className="min-w-0 flex-1 bg-transparent text-sm text-[#25241F] outline-none placeholder:text-[#A09B91]"
+              />
+
+              {search.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="ml-2 text-[#77736B]"
+                  aria-label="Clear search"
+                >
+                  <X size={13} />
+                </button>
+              )}
             </form>
           )}
 
-          {/* Desktop Cart */}
+          {/* Cart - Customers Only */}
           {!isAdmin && (
             <Link
               to="/cart"
-              aria-label="Shopping cart"
-              className="text-white transition hover:text-orange-400"
+              aria-label="Cart"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/20 hover:text-[#25241F]"
             >
-              <ShoppingCart size={23} />
+              <ShoppingCart size={20} />
             </Link>
           )}
 
-          {/* Desktop Authentication */}
+          {/* Profile */}
           {isLoggedIn ? (
-            <div className="relative">
+            <div className="group relative">
+
               <button
                 type="button"
-                onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-2 rounded-full p-2 text-white transition hover:bg-white/10"
-                aria-label="Account menu"
+                aria-label="Profile menu"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/20 hover:text-[#25241F]"
               >
-                <User size={21} />
-                <span className="max-w-28 truncate text-sm">
-                  {user?.name || "Account"}
-                </span>
+                <User size={20} />
               </button>
 
-              <AnimatePresence>
-                {isProfileOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 mt-3 w-52 overflow-hidden rounded-xl bg-white py-2 text-gray-800 shadow-xl"
-                  >
-                    {isAdmin ? (
-                      <Link
-                        to="/admin/dashboard"
-                        onClick={closeMenu}
-                        className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-gray-100"
-                      >
-                        <LayoutDashboard size={17} />
-                        Admin Dashboard
-                      </Link>
-                    ) : (
-                      <>
-                        <Link
-                          to="/orders"
-                          onClick={closeMenu}
-                          className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-gray-100"
-                        >
-                          <Package size={17} />
-                          My Orders
-                        </Link>
+              <div className="invisible absolute right-0 top-full z-50 w-48 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl border border-[#E9E3D8] bg-white p-2 shadow-lg">
 
-                        <Link
-                          to="/profile"
-                          onClick={closeMenu}
-                          className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-gray-100"
-                        >
-                          <User size={17} />
-                          My Profile
-                        </Link>
-                      </>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-3 border-t px-4 py-3 text-left text-sm text-red-600 hover:bg-gray-100"
+                  {isAdmin ? (
+                    <Link
+                      to="/admin/dashboard"
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-[#25241F] hover:bg-[#F6F3ED]"
                     >
-                      <LogOut size={17} />
-                      Logout
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      Admin Dashboard
+                    </Link>
+                  ) : (
+                    <>
+                      <Link
+                        to="/orders"
+                        className="block rounded-lg px-3 py-2 text-sm font-medium text-[#25241F] hover:bg-[#F6F3ED]"
+                      >
+                        My Orders
+                      </Link>
+
+                      <Link
+                        to="/profile"
+                        className="block rounded-lg px-3 py-2 text-sm font-medium text-[#25241F] hover:bg-[#F6F3ED]"
+                      >
+                        Profile
+                      </Link>
+                    </>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-red-500 hover:bg-red-50"
+                  >
+                    Logout
+                  </button>
+
+                </div>
+              </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
-              <Link
-                to="/login"
-                className="text-sm font-medium text-white transition hover:text-orange-400"
+            <div className="flex items-center gap-2">
+
+              <button
+                type="button"
+                onClick={() => navigate("/login")}
+                className="rounded-lg border border-white px-4 py-2 text-sm font-medium text-white hover:bg-white hover:text-[#C66A43]"
               >
                 Login
-              </Link>
+              </button>
 
-              <Link
-                to="/register"
-                className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
+              <button
+                type="button"
+                onClick={() => navigate("/register")}
+                className="rounded-lg bg-[#25241F] px-4 py-2 text-sm font-medium text-white hover:bg-[#3A3933]"
               >
                 Sign Up
-              </Link>
+              </button>
+
             </div>
           )}
+
         </div>
 
         {/* Mobile Right Section: Search + Cart + Menu */}
-        <div className="ml-auto flex items-center gap-1 md:hidden">
+        <div className="ml-auto flex items-center gap-2 md:hidden">
 
-          {/* Mobile Search Icon */}
+          {/* Mobile Search Bar - Customers Only */}
           {!isAdmin && (
-            <button
-              type="button"
-              onClick={() => navigate("/shop")}
-              aria-label="Search products"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/20"
+            <form
+              onSubmit={handleSearch}
+              className="flex h-9 w-28 items-center rounded-full border border-white/40 bg-white px-2 sm:w-36"
             >
-              <Search size={21} />
-            </button>
+              <Search
+                size={16}
+                className="mr-1.5 shrink-0 text-[#77736B]"
+              />
+
+              <input
+                type="text"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search..."
+                className="w-full min-w-0 bg-transparent text-xs text-[#25241F] outline-none placeholder:text-[#A09B91]"
+              />
+
+              {search.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                  className="ml-1 text-[#77736B]"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </form>
           )}
 
-          {/* Mobile Cart Icon */}
+          {/* Cart Outside Menu */}
           {!isAdmin && (
             <Link
               to="/cart"
-              aria-label="Shopping cart"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/20"
+              aria-label="Cart"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/20"
             >
               <ShoppingCart size={21} />
             </Link>
@@ -272,37 +317,40 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/20"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/20"
             aria-label="Toggle menu"
           >
-            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
+
         </div>
+
       </div>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-white/10 md:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/20 bg-[#C66A43] md:hidden"
           >
+
             <div className="space-y-1 px-4 py-4">
 
-              {/* Customer Links */}
+              {/* Customer Navigation */}
               {!isAdmin && (
                 <>
                   <NavLink
                     to="/"
-                    onClick={closeMenu}
+                    onClick={() => setIsMenuOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-lg px-4 py-3 ${
+                      `block rounded-lg px-3 py-2.5 text-sm font-medium ${
                         isActive
-                          ? "bg-white/10 text-orange-400"
-                          : "text-white hover:bg-white/10"
+                          ? "bg-white/20 text-[#25241F]"
+                          : "text-white hover:bg-white/20"
                       }`
                     }
                   >
@@ -311,12 +359,12 @@ function Navbar() {
 
                   <NavLink
                     to="/shop"
-                    onClick={closeMenu}
+                    onClick={() => setIsMenuOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-lg px-4 py-3 ${
+                      `block rounded-lg px-3 py-2.5 text-sm font-medium ${
                         isActive
-                          ? "bg-white/10 text-orange-400"
-                          : "text-white hover:bg-white/10"
+                          ? "bg-white/20 text-[#25241F]"
+                          : "text-white hover:bg-white/20"
                       }`
                     }
                   >
@@ -325,36 +373,34 @@ function Navbar() {
                 </>
               )}
 
-              {/* Admin Link */}
-              {isAdmin && (
-                <Link
-                  to="/admin/dashboard"
-                  onClick={closeMenu}
-                  className="block rounded-lg px-4 py-3 text-white hover:bg-white/10"
-                >
-                  Admin Dashboard
-                </Link>
-              )}
-
-              {/* Authentication Links */}
+              {/* Logged In Mobile */}
               {isLoggedIn ? (
                 <>
-                  {!isAdmin && (
+                  {isAdmin ? (
+                    <Link
+                      to="/admin/dashboard"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/20"
+                    >
+                      Admin Dashboard
+                    </Link>
+                  ) : (
                     <>
                       <Link
                         to="/orders"
-                        onClick={closeMenu}
-                        className="block rounded-lg px-4 py-3 text-white hover:bg-white/10"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="block rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/20"
                       >
                         My Orders
                       </Link>
 
                       <Link
                         to="/profile"
-                        onClick={closeMenu}
-                        className="block rounded-lg px-4 py-3 text-white hover:bg-white/10"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/20"
                       >
-                        My Profile
+                        <User size={18} />
+                        Profile
                       </Link>
                     </>
                   )}
@@ -362,35 +408,42 @@ function Navbar() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-red-300 hover:bg-white/10"
+                    className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-white hover:bg-white/20"
                   >
-                    <LogOut size={18} />
                     Logout
                   </button>
                 </>
               ) : (
-                <div className="flex gap-3 px-4 pt-3">
-                  <Link
-                    to="/login"
-                    onClick={closeMenu}
-                    className="flex-1 rounded-full border border-white px-4 py-2 text-center text-sm text-white hover:bg-white/10"
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      navigate("/login");
+                    }}
+                    className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-white hover:bg-white/20"
                   >
                     Login
-                  </Link>
+                  </button>
 
-                  <Link
-                    to="/register"
-                    onClick={closeMenu}
-                    className="flex-1 rounded-full bg-orange-500 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-orange-600"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      navigate("/register");
+                    }}
+                    className="w-full rounded-lg bg-[#25241F] px-3 py-2.5 text-left text-sm font-medium text-white hover:bg-[#3A3933]"
                   >
                     Sign Up
-                  </Link>
-                </div>
+                  </button>
+                </>
               )}
+
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </nav>
   );
 }
