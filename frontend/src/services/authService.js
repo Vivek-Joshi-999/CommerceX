@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/users";
+const API_URL = "https://commercex-urzo.onrender.com/api/users";
 
 export const loginUser = async (email, password) => {
   const response = await fetch(`${API_URL}/login`, {

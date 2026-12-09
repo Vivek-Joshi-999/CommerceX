@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/orders";
+const API_URL = "https://commercex-urzo.onrender.com/api/orders";
 
 const getToken = () => {
   return localStorage.getItem("token");
