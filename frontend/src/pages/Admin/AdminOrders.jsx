@@ -27,7 +27,7 @@ function AdminOrders() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/orders",
+          "https://commercex-urzo.onrender.com/api/admin/orders",
           {
             headers: {
               Authorization: `Bearer ${token}`,

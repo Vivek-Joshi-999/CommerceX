@@ -66,7 +66,7 @@ function AdminOrderDetails() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/admin/orders/${id}`,
+          `https://commercex-urzo.onrender.com/api/admin/orders/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -134,7 +134,7 @@ function AdminOrderDetails() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/orders/${id}/status`,
+        `https://commercex-urzo.onrender.com/api/admin/orders/${id}/status`,
         {
           method: "PUT",
           headers: {
@@ -238,7 +238,7 @@ function AdminOrderDetails() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/orders/${id}/payment`,
+        `https://commercex-urzo.onrender.com/api/admin/orders/${id}/payment`,
         {
           method: "PUT",
           headers: {

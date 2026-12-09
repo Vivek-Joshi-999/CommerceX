@@ -30,7 +30,7 @@ function AdminCustomers() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/customers",
+        "https://commercex-urzo.onrender.com/api/admin/customers",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -72,7 +72,7 @@ function AdminCustomers() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/customers/${deletingCustomer._id}`,
+        `https://commercex-urzo.onrender.com/api/admin/customers/${deletingCustomer._id}`,
         {
           method: "DELETE",
           headers: {

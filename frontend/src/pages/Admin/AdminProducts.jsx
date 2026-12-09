@@ -48,7 +48,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/products",
+        "https://commercex-urzo.onrender.com/api/admin/products",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -139,7 +139,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/products",
+        "https://commercex-urzo.onrender.com/api/admin/products",
         {
           method: "POST",
 
@@ -239,7 +239,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${editingProduct._id}`,
+        `https://commercex-urzo.onrender.com/api/admin/products/${editingProduct._id}`,
         {
           method: "PUT",
 
@@ -307,7 +307,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${deleteProduct._id}`,
+        `https://commercex-urzo.onrender.com/api/admin/products/${deleteProduct._id}`,
         {
           method: "DELETE",
 

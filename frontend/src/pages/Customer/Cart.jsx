@@ -17,7 +17,7 @@ import {
 
 import { formatPrice } from "../../utils/formatPrice";
 
-const API_URL = "http://localhost:5000/api/cart";
+const API_URL = "https://commercex-urzo.onrender.com/api/cart";
 
 const getToken = () => {
   return localStorage.getItem("token");
