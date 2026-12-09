@@ -64,7 +64,7 @@ function Navbar() {
     } else {
       navigate(`/shop?search=${encodeURIComponent(trimmedSearch)}`);
     }
-
+ setSearch(""); // Clear search input after searching
     setIsMenuOpen(false);
   };
 
