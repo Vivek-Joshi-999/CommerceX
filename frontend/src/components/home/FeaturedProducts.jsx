@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
-import { getProducts } from "../../services/productService";
+import { getProducts } from "../../services/ProductService";
 import ProductCard from "../product/ProductCard";
 
 function FeaturedProducts() {
